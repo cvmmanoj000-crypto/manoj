@@ -1,0 +1,615 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rep and Rupee</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Landing page for Rep and Rupee, a working name for a mobile fitness app. Visitors build a sample challenge (consistency, weight or strength) with a duration, weekly sessions and a spending allowance, and see an example fitness budget. Light and dark themes, athletic condensed headings, cobalt accent. Also described as a gym challenge app with a money tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a split hero (pitch left, live challenge builder right), then a plain budget example,
+   three-step flow, and a "left out on purpose" list. Cool chalk neutrals, one cobalt accent. */
+:root {
+  --bg: #F1F3F5;
+  --surface: #FFFFFF;
+  --ink: #12171C;
+  --muted: #56616B;
+  --line: #D5DADF;
+  --accent: #2848F0;
+  --accent-ink: #FFFFFF;
+  --soft: #E4E9FF;
+  --warn: #B4400F;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1318; --surface: #171C22; --ink: #ECF0F3; --muted: #98A3AD;
+    --line: #2A323A; --accent: #8097FF; --accent-ink: #0F1318; --soft: #1D2640; --warn: #F08A5D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1318; --surface: #171C22; --ink: #ECF0F3; --muted: #98A3AD;
+  --line: #2A323A; --accent: #8097FF; --accent-ink: #0F1318; --soft: #1D2640; --warn: #F08A5D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: 1; letter-spacing: 0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 9vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0; }
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.mark { font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.mark span { color: var(--accent); }
+.tag { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: start; padding-block: 32px 72px; }
+.pitch { display: flex; flex-direction: column; gap: 24px; }
+.pitch .lede { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+.audience { display: flex; flex-wrap: wrap; gap: 8px; }
+.audience li { list-style: none; font-size: 0.85rem; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 6px; }
+.audience { padding: 0; margin: 0; }
+.btn { font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 12px 20px; cursor: pointer; align-self: flex-start; text-decoration: none; display: inline-block; }
+.btn:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.builder { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.builder h2 { font-size: 1.9rem; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label, .field .lab { font-size: 0.8rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.field label b, .field .lab b { color: var(--ink); font-weight: 600; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row2[hidden], .field[hidden], .solo[hidden] { display: none; }
+.solo { display: flex; flex-direction: column; gap: 20px; }
+.dayplan { display: flex; flex-direction: column; gap: 8px; }
+.srow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; }
+.srow .cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.srow .cell input[hidden], .addform .field[hidden] { display: none; }
+.srow span { font-size: 0.85rem; font-weight: 600; }
+#c-dy div { line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+select, input[type="number"] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; width: 100%; min-width: 0; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { flex: 1; font: inherit; font-size: 0.88rem; background: var(--bg); color: var(--ink); border: 0; padding: 9px 6px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.card { border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card .goal { font-family: var(--display); font-size: 2rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; }
+.card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 0.92rem; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; text-align: right; }
+
+section.block { padding-block: 72px; border-top: 1px solid var(--line); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.split .copy { display: flex; flex-direction: column; gap: 16px; }
+.split .copy p { color: var(--muted); max-width: 32rem; }
+
+.budget { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.budget header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.budget .big { font-family: var(--display); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.budget .big small { font-size: 1rem; color: var(--muted); font-family: var(--body); font-weight: 400; }
+.cat { display: grid; grid-template-columns: 110px minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 0.92rem; }
+.cat .bar { height: 12px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+.cat .bar i { display: block; height: 100%; background: var(--accent); }
+.cat .amt { text-align: right; }
+.note { font-size: 0.82rem; color: var(--muted); }
+input[type="text"], input[type="date"], input[type="month"] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; width: 100%; min-width: 0; }
+.sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sums div { border-top: 2px solid var(--line); padding-top: 8px; min-width: 0; }
+.sums span { display: block; font-size: 0.78rem; color: var(--muted); }
+.sums b { font-family: var(--display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.addform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; }
+.addform .wide { grid-column: 1 / -1; }
+.formfoot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.err { color: var(--warn); font-size: 0.85rem; }
+.over { color: var(--warn); }
+.histhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+.histhead h3 { font-size: 1.3rem; }
+.entries { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.entries li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 32px; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.entries .d { color: var(--muted); font-size: 0.82rem; }
+.entries .t { min-width: 0; overflow-wrap: anywhere; }
+.entries .t small { display: block; color: var(--muted); font-size: 0.78rem; }
+.entries .a { text-align: right; font-weight: 600; }
+.entries .a.in { color: var(--accent); }
+.entries .x { font: inherit; font-size: 1.2rem; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 4px; padding: 4px; }
+.entries .x:hover { color: var(--warn); }
+.entries .empty { display: block; color: var(--muted); border-bottom: 0; padding: 8px 0; }
+.addform[hidden], #b-ex[hidden] { display: none; }
+
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--accent); padding-top: 14px; }
+.steps li::before { content: "Step " counter(s); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.steps p { color: var(--muted); }
+
+.leftout { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; padding: 0; list-style: none; }
+.leftout li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.leftout b { font-weight: 600; }
+.leftout span { color: var(--muted); font-size: 0.92rem; }
+
+footer { padding-block: 40px 56px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .leftout { grid-template-columns: minmax(0, 1fr); }
+  section.block { padding-block: 48px; }
+  .hero { padding-bottom: 48px; }
+}
+@media (max-width: 420px) {
+  .cat { grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 8px; }
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+  .addform { grid-template-columns: minmax(0, 1fr); }
+  .sums b { font-size: 1.3rem; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Rep <span>&amp;</span> Rupee</div>
+    <span class="tag">Working name · early draft</span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="pitch">
+        <p class="eyebrow">Mobile app for the gym floor</p>
+        <h1>Set your challenge. Keep to the budget.</h1>
+        <p class="lede">Pick a ready-made challenge template or build your own, log each workout, and see what your training costs you each month. Made for people in their first few years at the gym.</p>
+        <ul class="audience">
+          <li>Gym beginners</li>
+          <li>Intermediate lifters</li>
+          <li>Custom challenges</li>
+          <li>Manual money tracker</li>
+        </ul>
+        <a class="btn" href="#build">Build a sample challenge</a>
+      </div>
+
+      <div class="builder" id="build">
+        <h2>Build your challenge</h2>
+
+        <div class="field">
+          <span class="lab" id="tpl-lab">Template</span>
+          <div class="seg" role="group" aria-labelledby="tpl-lab" id="tpl">
+            <button type="button" data-v="consistency" aria-pressed="true">Consistency</button>
+            <button type="button" data-v="weight" aria-pressed="false">Weight</button>
+            <button type="button" data-v="strength" aria-pressed="false">Strength</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="days">Length <b class="num" id="days-out">30 days</b></label>
+          <input type="range" id="days" min="7" max="90" step="1" value="30">
+        </div>
+
+        <div class="row2" id="f-weight" hidden>
+          <div class="field"><label for="w-dir">Direction</label>
+            <select id="w-dir"><option value="Lose">Lose</option><option value="Gain">Gain</option></select></div>
+          <div class="field"><label for="w-kg">Target (kg)</label>
+            <input type="number" id="w-kg" min="0.5" max="20" step="0.5" value="2"></div>
+        </div>
+
+        <div class="row2" id="f-lift" hidden>
+          <div class="field"><label for="l-lift">Lift</label>
+            <select id="l-lift"><option>Squat</option><option>Bench press</option><option>Deadlift</option></select></div>
+          <div class="field"><label for="l-kg">Target (kg)</label>
+            <input type="number" id="l-kg" min="20" max="400" step="2.5" value="80"></div>
+        </div>
+
+        <div id="f-solo" class="solo">
+          <div class="field">
+            <span class="lab" id="lvl-lab">Your level</span>
+            <div class="seg" role="group" aria-labelledby="lvl-lab" id="lvl">
+              <button type="button" data-v="Beginner" aria-pressed="true">Beginner</button>
+              <button type="button" data-v="Intermediate" aria-pressed="false">Intermediate</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lab" id="dy-lab">Training days <b class="num" id="dy-out">3</b></span>
+            <div class="chips" role="group" aria-labelledby="dy-lab" id="dchips">
+              <button type="button" data-d="Mon" aria-pressed="true">Mon</button>
+              <button type="button" data-d="Tue" aria-pressed="false">Tue</button>
+              <button type="button" data-d="Wed" aria-pressed="true">Wed</button>
+              <button type="button" data-d="Thu" aria-pressed="false">Thu</button>
+              <button type="button" data-d="Fri" aria-pressed="true">Fri</button>
+              <button type="button" data-d="Sat" aria-pressed="false">Sat</button>
+              <button type="button" data-d="Sun" aria-pressed="false">Sun</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lab" id="mu-lab">Muscles trained each day</span>
+            <div class="dayplan" id="dayplan" role="group" aria-labelledby="mu-lab"></div>
+          </div>
+          <div class="field">
+            <label for="pnote">Your own goal, in your words</label>
+            <input type="text" id="pnote" maxlength="60" placeholder="e.g. Touch my toes by March">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="budget">Monthly fitness budget <b class="num" id="bud-out">₹6,000</b></label>
+          <input type="range" id="budget" min="2000" max="15000" step="500" value="6000">
+        </div>
+
+        <div class="card" aria-live="polite">
+          <p class="eyebrow" id="c-kind">Consistency challenge</p>
+          <p class="goal" id="c-goal">Log 17 workouts in 30 days</p>
+          <p class="note" id="c-note" hidden></p>
+          <dl>
+            <dt>Schedule</dt><dd class="num" id="c-sched">4 sessions a week</dd>
+            <dt id="c-lv-t">Level</dt><dd id="c-lv"></dd>
+            <dt id="c-dy-t">Muscles</dt><dd id="c-dy"></dd>
+            <dt>Spending allowance</dt><dd class="num" id="c-allow">₹6,000</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="split">
+        <div class="copy">
+          <p class="eyebrow">Money tracker</p>
+          <h2>See what training costs</h2>
+          <p>Type in each expense under gym fees, supplements, diet food, gear or other, and any income that pays for it. Set a monthly budget and watch each category fill up. There is no bank linking, so you decide what goes in.</p>
+        </div>
+
+        <div class="budget">
+          <header>
+            <div class="big num" id="b-spent"></div>
+            <span class="note" id="b-ex" hidden>Example entries. Delete them or add your own.</span>
+          </header>
+
+          <div class="sums num">
+            <div><span>Income</span><b id="s-in">₹0</b></div>
+            <div><span>Spent</span><b id="s-out">₹0</b></div>
+            <div><span>Balance</span><b id="s-bal">₹0</b></div>
+          </div>
+
+          <div class="row2">
+            <div class="field"><label for="mmonth">Month</label><input type="month" id="mmonth"></div>
+            <div class="field"><label for="mbudget">Monthly budget (₹)</label><input type="number" id="mbudget" min="0" step="100" value="6000"></div>
+          </div>
+
+          <div id="cats"></div>
+          <p class="note" id="b-left"></p>
+
+          <form class="addform" id="addform" novalidate>
+            <div class="field wide">
+              <span class="lab" id="et-lab">Add an entry</span>
+              <div class="seg" role="group" aria-labelledby="et-lab" id="etype">
+                <button type="button" data-v="expense" aria-pressed="true">Expense</button>
+                <button type="button" data-v="income" aria-pressed="false">Income</button>
+              </div>
+            </div>
+            <div class="field"><label for="ecat">Category</label><select id="ecat"></select></div>
+            <div class="field"><label for="eamt">Amount (₹)</label><input type="number" id="eamt" min="1" step="1" inputmode="numeric" placeholder="e.g. 1200"></div>
+            <div class="field wide" id="f-ecat-other" hidden><label for="ecat-other">Your category</label><input type="text" id="ecat-other" maxlength="24" placeholder="Type your own category"></div>
+            <div class="field"><label for="edesc">What was it</label><input type="text" id="edesc" maxlength="40" placeholder="e.g. Whey protein"></div>
+            <div class="field"><label for="edate">Date</label><input type="date" id="edate"></div>
+            <div class="wide formfoot">
+              <button class="btn" type="submit">Add entry</button>
+              <span class="err" id="eerr" role="alert"></span>
+            </div>
+          </form>
+
+          <div id="hist">
+            <div class="histhead"><h3>Expense history</h3><span class="num note" id="h-out"></span></div>
+            <ul class="entries" id="entries-out" aria-label="Expenses for the selected month"></ul>
+            <div class="histhead"><h3>Income history</h3><span class="num note" id="h-in"></span></div>
+            <ul class="entries" id="entries-in" aria-label="Income for the selected month"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow">How it works</p>
+      <h2>Three things, in this order</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pick or build</h3>
+          <p>Start from a template (consistency, weight or strength) and change the length, your training days and your own goal.</p>
+        </li>
+        <li>
+          <h3>Log as you train</h3>
+          <p>Mark each workout when you finish it. Progress shows against the challenge goal, and reminders nudge you before a session slips.</p>
+        </li>
+        <li>
+          <h3>Check the spend</h3>
+          <p>Add what you paid and what you earned, then compare your spending with the budget you set.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow">Version one</p>
+      <h2>Left out on purpose</h2>
+      <ul class="leftout">
+        <li><b>Cash stakes and prizes</b><span>Entry fees on challenges can fall under gambling rules in India.</span></li>
+        <li><b>Bank and UPI import</b><span>Automatic import is a large, compliance-heavy project. Expenses stay manual.</span></li>
+        <li><b>Wearable sync</b><span>Apple Health and Google Fit come after workout logging works well.</span></li>
+        <li><b>Unlimited challenge rules</b><span>Three templates with a few editable fields keep challenges easy to create.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Rep and Rupee is a working name. Nothing on this page is a real account or real spending.</span>
+    <span>Beta planned for about week 18 of the build.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var inr = function (n) { var r = Math.round(n); return (r < 0 ? "\u2212" : "") + "₹" + Math.abs(r).toLocaleString("en-IN"); };
+  var state = { tpl: "consistency", level: "Beginner", days: ["Mon", "Wed", "Fri"], split: { Mon: "Chest and triceps", Wed: "Back and biceps", Fri: "Legs" }, custom: {} };
+
+  function pressed(groupId, value) {
+    var btns = $(groupId).querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-v") === value ? "true" : "false");
+    }
+  }
+
+  var MUSCLES = ["Chest and triceps", "Back and biceps", "Legs", "Shoulders", "Arms", "Core", "Full body", "Cardio", "Other"];
+  function muscle(d) { return state.split[d] === "Other" ? (state.custom[d] || "").trim() || "Other" : state.split[d]; }
+  function renderPlan() {
+    var host = $("dayplan"); host.innerHTML = "";
+    state.days.forEach(function (d) {
+      var row = document.createElement("div"); row.className = "srow";
+      var lab = document.createElement("span"); lab.textContent = d;
+      var sel = document.createElement("select");
+      sel.setAttribute("data-d", d); sel.setAttribute("aria-label", "Muscles trained on " + d);
+      MUSCLES.forEach(function (m) { var o = document.createElement("option"); o.value = m; o.textContent = m; sel.appendChild(o); });
+      sel.value = state.split[d];
+      var cell = document.createElement("div"); cell.className = "cell";
+      var inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 30;
+      inp.placeholder = "Type the muscles you train"; inp.value = state.custom[d] || "";
+      inp.setAttribute("data-d", d); inp.setAttribute("aria-label", "Your own muscles for " + d);
+      inp.hidden = state.split[d] !== "Other";
+      cell.appendChild(sel); cell.appendChild(inp);
+      row.appendChild(lab); row.appendChild(cell); host.appendChild(row);
+    });
+  }
+
+  function render() {
+        var days = +$("days").value, pw = state.days.length, bud = +$("budget").value;
+    $("dy-out").textContent = state.days.length;
+    $("days-out").textContent = days + " days";
+    $("bud-out").textContent = inr(bud);
+    $("f-weight").hidden = state.tpl !== "weight";
+    $("f-lift").hidden = state.tpl !== "strength";
+
+    var kind, goal;
+    if (state.tpl === "consistency") {
+      kind = "Consistency challenge";
+      goal = "Log " + Math.ceil(days * pw / 7) + " workouts in " + days + " days";
+    } else if (state.tpl === "weight") {
+      kind = "Weight challenge";
+      goal = $("w-dir").value + " " + ($("w-kg").value || "0") + " kg in " + days + " days";
+    } else {
+      kind = "Strength challenge";
+      goal = $("l-lift").value + " " + ($("l-kg").value || "0") + " kg within " + days + " days";
+    }
+    $("c-kind").textContent = kind;
+    $("c-goal").textContent = goal;
+    $("c-sched").textContent = pw + " sessions a week";
+    $("c-lv").textContent = state.level;
+    var dy = $("c-dy"); dy.innerHTML = "";
+    state.days.forEach(function (d) {
+      var line = document.createElement("div"); line.textContent = d + " \u00b7 " + muscle(d); dy.appendChild(line);
+    });
+    var note = $("pnote").value.trim();
+    $("c-note").hidden = !note;
+    $("c-note").textContent = note ? "Your goal: " + note : "";
+    $("c-allow").textContent = inr(bud * days / 30);
+  }
+
+  $("tpl").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.tpl = b.getAttribute("data-v"); pressed("tpl", state.tpl); render();
+  });
+  $("lvl").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.level = b.getAttribute("data-v"); pressed("lvl", state.level); render();
+  });
+  $("dayplan").addEventListener("change", function (e) {
+    var sel = e.target.closest("select"); if (!sel) return;
+    state.split[sel.getAttribute("data-d")] = sel.value;
+    var box = sel.parentNode.querySelector("input");
+    box.hidden = sel.value !== "Other";
+    if (sel.value === "Other") box.focus();
+    render();
+  });
+  $("dayplan").addEventListener("input", function (e) {
+    var inp = e.target.closest("input"); if (!inp) return;
+    state.custom[inp.getAttribute("data-d")] = inp.value; render();
+  });
+  $("dchips").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var d = b.getAttribute("data-d"), i = state.days.indexOf(d);
+    if (i >= 0 && state.days.length === 1) return;
+    if (i >= 0) state.days.splice(i, 1);
+    else {
+      state.days.push(d);
+      var used = state.days.map(function (x) { return state.split[x]; });
+      var pick = MUSCLES.filter(function (m) { return used.indexOf(m) < 0 && m !== "Other"; })[0];
+      state.split[d] = pick || "Full body";
+    }
+    var order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    state.days.sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
+    renderPlan();
+    var btns = $("dchips").querySelectorAll("button");
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute("aria-pressed", state.days.indexOf(btns[k].getAttribute("data-d")) >= 0 ? "true" : "false");
+    render();
+  });
+  ["days", "budget", "w-dir", "w-kg", "l-lift", "l-kg", "pnote"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+  });
+  renderPlan();
+  render();
+
+  /* Money tracker: entries are typed in by hand and kept in this browser only */
+  var KEY = "rr-tracker";
+  var CATS = {
+    expense: ["Gym fees", "Supplements", "Diet food", "Gear", "Other"],
+    income: ["Salary or stipend", "Side income", "Other"]
+  };
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var now = new Date();
+  var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  var month = today.slice(0, 7), etype = "expense", budget = 6000, data = null;
+
+  function seed() {
+    var m = today.slice(0, 7) + "-";
+    return [
+      { id: 1, type: "income", cat: "Salary or stipend", desc: "Monthly stipend", amt: 8000, date: m + "01", ex: true },
+      { id: 2, type: "expense", cat: "Gym fees", desc: "Monthly membership", amt: 1800, date: m + "01", ex: true },
+      { id: 3, type: "expense", cat: "Diet food", desc: "Eggs, rice, dal", amt: 1900, date: m + "03", ex: true },
+      { id: 4, type: "expense", cat: "Supplements", desc: "Whey protein", amt: 1500, date: m + "05", ex: true },
+      { id: 5, type: "expense", cat: "Gear", desc: "Lifting straps", amt: 400, date: m + "09", ex: true }
+    ];
+  }
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var saved = JSON.parse(raw); data = saved.data; budget = +saved.budget; }
+  } catch (e) { data = null; }
+  if (!Array.isArray(data)) data = seed();
+  if (!(budget >= 0)) budget = 6000;
+  var nextId = data.reduce(function (m, e) { return Math.max(m, e.id || 0); }, 0) + 1;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ data: data, budget: budget })); } catch (e) {} }
+
+  function fd(s) { var p = s.split("-"); return +p[2] + " " + MON[+p[1] - 1]; }
+  function defaultDate() { return today.slice(0, 7) === month ? today : month + "-01"; }
+  function fillCats() {
+    var sel = $("ecat"); sel.innerHTML = "";
+    CATS[etype].forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
+    $("f-ecat-other").hidden = true;
+  }
+
+  function draw() {
+    var list = data.filter(function (e) { return e.date.slice(0, 7) === month; });
+    var inc = 0, out = 0, by = {};
+    CATS.expense.forEach(function (c) { by[c] = 0; });
+    list.forEach(function (e) {
+      if (e.type === "income") inc += e.amt;
+      else { out += e.amt; var k = CATS.expense.indexOf(e.cat) >= 0 ? e.cat : "Other"; by[k] = (by[k] || 0) + e.amt; }
+    });
+
+    var big = $("b-spent"); big.textContent = inr(out) + " ";
+    var sm = document.createElement("small"); sm.textContent = "spent of " + inr(budget); big.appendChild(sm);
+    $("s-in").textContent = inr(inc); $("s-out").textContent = inr(out); $("s-bal").textContent = inr(inc - out);
+
+    var over = budget > 0 ? out > budget : out > 0;
+    var left = $("b-left");
+    left.className = "note" + (over ? " over" : "");
+    left.textContent = over ? inr(out - budget) + " over budget this month" : inr(budget - out) + " left of this month's budget";
+
+    var host = $("cats"); host.innerHTML = "";
+    CATS.expense.forEach(function (c) {
+      var row = document.createElement("div"); row.className = "cat";
+      var n = document.createElement("span"); n.textContent = c;
+      var bar = document.createElement("div"); bar.className = "bar";
+      var fill = document.createElement("i");
+      fill.style.width = (budget > 0 ? Math.min(100, by[c] / budget * 100) : 0) + "%";
+      if (over) fill.style.background = "var(--warn)";
+      bar.appendChild(fill);
+      var a = document.createElement("span"); a.className = "amt num"; a.textContent = inr(by[c]);
+      row.appendChild(n); row.appendChild(bar); row.appendChild(a); host.appendChild(row);
+    });
+
+    function fill(ul, items, type, emptyMsg) {
+      ul.innerHTML = "";
+      if (!items.length) {
+        var em = document.createElement("li"); em.className = "empty"; em.textContent = emptyMsg; ul.appendChild(em);
+      }
+      items.slice().sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : y.id - x.id; }).forEach(function (e) {
+        var li = document.createElement("li");
+        var d = document.createElement("span"); d.className = "d num"; d.textContent = fd(e.date);
+        var t = document.createElement("span"); t.className = "t"; t.textContent = e.desc;
+        if (e.cat !== e.desc) { var sub = document.createElement("small"); sub.textContent = e.cat; t.appendChild(sub); }
+        var a = document.createElement("span"); a.className = "a num" + (type === "income" ? " in" : "");
+        a.textContent = (type === "income" ? "+" : "\u2212") + inr(e.amt);
+        var x = document.createElement("button"); x.type = "button"; x.className = "x";
+        x.setAttribute("data-id", e.id); x.setAttribute("aria-label", "Delete " + e.desc); x.textContent = "\u00d7";
+        li.appendChild(d); li.appendChild(t); li.appendChild(a); li.appendChild(x); ul.appendChild(li);
+      });
+    }
+    var exps = list.filter(function (e) { return e.type === "expense"; });
+    var incs = list.filter(function (e) { return e.type === "income"; });
+    fill($("entries-out"), exps, "expense", "No expenses this month yet.");
+    fill($("entries-in"), incs, "income", "No income this month yet.");
+    $("h-out").textContent = inr(out) + " \u00b7 " + exps.length + (exps.length === 1 ? " entry" : " entries");
+    $("h-in").textContent = inr(inc) + " \u00b7 " + incs.length + (incs.length === 1 ? " entry" : " entries");
+    $("b-ex").hidden = !data.some(function (e) { return e.ex; });
+  }
+
+  $("ecat").addEventListener("change", function () {
+    var other = $("ecat").value === "Other";
+    $("f-ecat-other").hidden = !other;
+    if (other) $("ecat-other").focus();
+  });
+  $("etype").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    etype = b.getAttribute("data-v"); pressed("etype", etype); fillCats();
+    $("edesc").placeholder = etype === "income" ? "e.g. Freelance project" : "e.g. Whey protein";
+  });
+  $("mmonth").addEventListener("input", function () {
+    month = $("mmonth").value || today.slice(0, 7); $("edate").value = defaultDate(); draw();
+  });
+  $("mbudget").addEventListener("input", function () {
+    var v = parseFloat($("mbudget").value); budget = v >= 0 ? v : 0; save(); draw();
+  });
+  $("hist").addEventListener("click", function (e) {
+    var b = e.target.closest("button.x"); if (!b) return;
+    var id = +b.getAttribute("data-id");
+    data = data.filter(function (x) { return x.id !== id; }); save(); draw();
+  });
+  $("addform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var amt = parseFloat($("eamt").value);
+    if (!(amt > 0)) { $("eerr").textContent = "Enter an amount above zero."; $("eamt").focus(); return; }
+    var date = $("edate").value || defaultDate();
+    var cat = $("ecat").value;
+    if (cat === "Other") {
+      var custom = $("ecat-other").value.trim();
+      if (!custom) { $("eerr").textContent = "Type your category."; $("ecat-other").focus(); return; }
+      cat = custom;
+    }
+    var desc = $("edesc").value.trim() || cat;
+    data.push({ id: nextId++, type: etype, cat: cat, desc: desc, amt: amt, date: date });
+    $("eerr").textContent = "";
+    month = date.slice(0, 7); $("mmonth").value = month;
+    $("eamt").value = ""; $("edesc").value = ""; $("ecat-other").value = "";
+    $("edate").value = defaultDate();
+    save(); draw();
+  });
+
+  $("mmonth").value = month;
+  $("mbudget").value = budget;
+  $("edate").value = defaultDate();
+  fillCats();
+  draw();
+})();
+</script>
+
+</body></html>
